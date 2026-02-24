@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="621.0" prefWidth="847.0" styleClass="black-border" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="project.Controller">
+   <children>
+      <GridPane layoutX="10.0" layoutY="97.0" prefHeight="197.0" prefWidth="829.0" styleClass="white-border">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints maxHeight="62.666656494140625" minHeight="10.0" prefHeight="11.333343505859375" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="181.99998982747397" minHeight="10.0" prefHeight="28.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="181.99998982747397" minHeight="10.0" prefHeight="156.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <VBox fx:id="dealerSection" prefHeight="7.0" prefWidth="825.0" GridPane.rowIndex="1">
+               <children>
+                  <AnchorPane prefHeight="25.0" prefWidth="825.0" styleClass="title-border">
+                     <children>
+                        <Label layoutX="216.0" layoutY="7.0" prefHeight="27.0" prefWidth="115.0" text="Dealer Hand" />
+                        <Label fx:id="dealerValueLabel" layoutX="497.0" layoutY="7.0" text="Value:" />
+                     </children>
+                  </AnchorPane>
+               </children>
+            </VBox>
+            <HBox fx:id="dealerCardsDisplay" layoutY="30.0" prefHeight="27.0" prefWidth="825.0" translateY="30.0" GridPane.rowIndex="2" />
+         </children>
+      </GridPane>
+      <GridPane layoutX="10.0" layoutY="315.0" prefHeight="223.0" prefWidth="829.0" styleClass="white-border">
+        <rowConstraints>
+          <RowConstraints maxHeight="72.33331298828125" minHeight="8.000020345052082" prefHeight="29.333333333333332" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="211.33331298828125" minHeight="10.0" prefHeight="190.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+         <children>
+            <VBox fx:id="playerSection" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+               <children>
+                  <HBox fx:id="playerCardsDisplay" layoutY="30.0" prefHeight="190.0" prefWidth="831.0" translateY="30.0" />
+               </children></VBox>
+            <AnchorPane prefHeight="200.0" prefWidth="816.0" styleClass="title-border" GridPane.columnIndex="1">
+               <children>
+                  <Label layoutX="220.0" layoutY="20.0" prefHeight="0.0" prefWidth="107.0" text="Player Hand" />
+                  <Label fx:id="playerValueLabel" layoutX="503.0" layoutY="21.0" text="Value:" />
+               </children>
+            </AnchorPane>
+         </children>
+      </GridPane>
+      <ImageView fx:id="blackjackLogoImageView" fitHeight="108.0" fitWidth="234.0" layoutX="290.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../bj_logo.png" />
+         </image>
+      </ImageView>
+      <Button fx:id="playButton" layoutX="168.0" layoutY="565.0" mnemonicParsing="false" onAction="#handlePlayAction" prefHeight="39.0" prefWidth="143.0" text="Play" />
+      <Label fx:id="playerScoreLabel" layoutX="21.0" layoutY="560.0" text="Player Score:" />
+      <Label fx:id="dealerScoreLabel" layoutX="21.0" layoutY="580.0" text="Dealer Score:" />
+      <Label fx:id="gameStatusLabel" layoutX="326.0" layoutY="574.0" prefHeight="27.0" prefWidth="513.0" />
+      <Button fx:id="hitButton" layoutX="252.0" layoutY="560.0" mnemonicParsing="false" onAction="#handleHitAction" text="Hit" visible="false" />
+      <Button fx:id="standButton" layoutX="343.0" layoutY="560.0" mnemonicParsing="false" onAction="#handleStandAction" text="Stand" visible="false" />
+      <Label fx:id="currencyLabel" layoutX="24.0" layoutY="19.0" prefHeight="27.0" prefWidth="231.0" text="Currency: $1000" />
+      <TextField fx:id="betAmountField" alignment="CENTER" layoutX="21.0" layoutY="47.0" promptText="Enter bet amount" />
+      <Label fx:id="betLabel" layoutX="686.0" layoutY="42.0" text="Bet: $0" />
+   </children>
+</AnchorPane>
